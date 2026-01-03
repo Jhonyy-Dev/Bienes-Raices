@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#282828"/>
+<title>Homepark | Real Estate &amp; Luxury Homes</title>
+<meta name="author" content="Themezinho">
+<meta name="description" content="Homepark | Real Estate &amp; Luxury Homes">
+<meta name="keywords" content="homepark, realestate, flat, apartment, benefits, facility, consultation, home, house, studio, pool, animation, transportation">
+
+<!-- SOCIAL MEDIA META -->
+<meta property="og:description" content="Homepark | Real Estate &amp; Luxury Homes">
+<meta property="og:image" content="http://www.themezinho.net/hompark/preview.png">
+<meta property="og:site_name" content="homepark">
+<meta property="og:title" content="homepark">
+<meta property="og:type" content="website">
+<meta property="og:url" content="http://www.themezinho.net/hompark">
+
+<!-- TWITTER META -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@homepark">
+<meta name="twitter:creator" content="@homepark">
+<meta name="twitter:title" content="homepark">
+<meta name="twitter:description" content="Homepark | Real Estate &amp; Luxury Homes">
+<meta name="twitter:image" content="http://www.themezinho.net/hompark/preview.png">
+
+<!-- FAVICON FILES -->
+<link href="https://themezinho.net/hompark/ico/apple-touch-icon-144-precomposed.png" rel="apple-touch-icon" sizes="144x144">
+<link href="https://themezinho.net/hompark/ico/apple-touch-icon-114-precomposed.png" rel="apple-touch-icon" sizes="114x114">
+<link href="https://themezinho.net/hompark/ico/apple-touch-icon-72-precomposed.png" rel="apple-touch-icon" sizes="72x72">
+<link href="https://themezinho.net/hompark/ico/apple-touch-icon-57-precomposed.png" rel="apple-touch-icon">
+<link href="https://themezinho.net/hompark/ico/favicon.png" rel="shortcut icon">
+
+<!-- CSS FILES -->
+<link rel="stylesheet" href="https://themezinho.net/hompark/css/fontawesome.min.css">
+<link rel="stylesheet" href="https://themezinho.net/hompark/css/animate.min.css">
+<link rel="stylesheet" href="https://themezinho.net/hompark/css/fancybox.min.css">
+<link rel="stylesheet" href="https://themezinho.net/hompark/css/odometer.min.css">
+<link rel="stylesheet" href="https://themezinho.net/hompark/css/swiper.min.css">
+<link rel="stylesheet" href="https://themezinho.net/hompark/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://themezinho.net/hompark/css/style.css">
+</head>
+<body>
+<slot />
+
+<script is:inline>
+  (function () {
+    var done = false;
+
+    var acceleratePreloader = function () {
+      try {
+        var preloader = document.querySelector('.preloader');
+        if (!preloader) return;
+        preloader.style.transitionDelay = '0s';
+        var layer = preloader.querySelector('.layer');
+        if (layer) layer.style.transitionDelay = '0s';
+        var fig = preloader.querySelector('.inner figure');
+        if (fig) fig.style.transitionDelay = '0s';
+        var p = preloader.querySelector('.inner p');
+        if (p) p.style.transitionDelay = '0s';
+      } catch (e) {}
+    };
+
+    var markLoaded = function () {
+      if (done) return;
+      if (!document.body) return;
+      done = true;
+      acceleratePreloader();
+      document.body.classList.add('page-loaded');
+    };
+
+    var scheduleFast = function () {
+      setTimeout(markLoaded, 200);
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', scheduleFast, { once: true });
+    } else {
+      scheduleFast();
+    }
+
+    window.addEventListener('load', markLoaded, { once: true });
+    setTimeout(markLoaded, 1500);
+  })();
+</script>
+
+<!-- JS FILES --> 
+<script src="https://themezinho.net/hompark/js/jquery.min.js"></script> 
+<script src="https://themezinho.net/hompark/js/popper.min.js"></script> 
+<script src="https://themezinho.net/hompark/js/bootstrap.min.js"></script> 
+<script src="https://themezinho.net/hompark/js/swiper.min.js"></script> 
+<script src="https://themezinho.net/hompark/js/fancybox.min.js"></script> 
+<script src="https://themezinho.net/hompark/js/odometer.min.js"></script> 
+<script src="https://themezinho.net/hompark/js/wow.min.js"></script> 
+<script src="https://themezinho.net/hompark/js/text-rotater.js"></script> 
+<script src="https://themezinho.net/hompark/js/jquery.stellar.js"></script> 
+<script src="https://themezinho.net/hompark/js/isotope.min.js"></script> 
+<script src="https://themezinho.net/hompark/js/scripts.js"></script>
+
+<script is:inline>
+  (function () {
+    var initDataBackground = function () {
+      try {
+        var nodes = document.querySelectorAll('[data-background]');
+        for (var i = 0; i < nodes.length; i++) {
+          var el = nodes[i];
+          var bg = el.getAttribute('data-background');
+          if (bg) el.style.backgroundImage = 'url(' + bg + ')';
+        }
+      } catch (e) {}
+    };
+
+    var initWOW = function () {
+      try {
+        if (window.__homparkWowInit) return;
+        if (typeof window.WOW !== 'function') return;
+        if (window.wow && typeof window.wow.init === 'function') {
+          window.wow.init();
+          window.__homparkWowInit = true;
+          return;
+        }
+        window.wow = new window.WOW({
+          boxClass: 'wow',
+          animateClass: 'animated',
+          offset: 100,
+          mobile: true,
+          live: true
+        });
+        window.wow.init();
+        window.__homparkWowInit = true;
+      } catch (e) {}
+    };
+
+    var initOdometer = function () {
+      try {
+        var items = document.querySelectorAll('.odometer[data-count]');
+        if (!items.length) return;
+
+        var run = function () {
+          var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+          for (var i = 0; i < items.length; i++) {
+            var el = items[i];
+            if (el.getAttribute('data-status') !== 'yes') continue;
+            var section = el.closest('section');
+            if (!section) continue;
+            var rect = section.getBoundingClientRect();
+            var top = rect.top + scrollTop;
+            if (scrollTop > top - 300) {
+              var count = el.getAttribute('data-count');
+              if (count != null) {
+                el.innerHTML = count;
+                el.setAttribute('data-status', 'no');
+              }
+            }
+          }
+        };
+
+        var ticking = false;
+        var onScroll = function () {
+          if (ticking) return;
+          ticking = true;
+          (window.requestAnimationFrame || window.setTimeout)(function () {
+            ticking = false;
+            run();
+          }, 16);
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        run();
+      } catch (e) {}
+    };
+
+    var initAll = function () {
+      initDataBackground();
+      initWOW();
+      initOdometer();
+    };
+
+    initAll();
+    setTimeout(initAll, 600);
+    window.addEventListener('load', initAll, { once: true });
+  })();
+</script>
+</body>
+</html>
