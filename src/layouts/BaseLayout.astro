@@ -41,6 +41,35 @@
 <link rel="stylesheet" href="https://themezinho.net/hompark/css/swiper.min.css">
 <link rel="stylesheet" href="https://themezinho.net/hompark/css/bootstrap.min.css">
 <link rel="stylesheet" href="https://themezinho.net/hompark/css/style.css">
+
+<style>
+  /* Force slider and navbar to appear immediately without delay */
+  .slider .slider-container {
+    transform: scale(1) !important;
+    opacity: 1 !important;
+    transition-delay: 0s !important;
+  }
+  
+  .navbar .container .upper-side {
+    transform: translateY(0) !important;
+    transition-delay: 0s !important;
+  }
+  
+  .navbar .container .menu {
+    opacity: 1 !important;
+    transition-delay: 0s !important;
+  }
+  
+  /* Ensure page-loaded class still works for preloader */
+  .page-loaded .preloader {
+    right: -100%;
+  }
+  
+  /* Hide elements with wow class until WOW initializes */
+  .wow {
+    visibility: hidden;
+  }
+</style>
 </head>
 <body>
 <slot />
@@ -114,23 +143,48 @@
 
     var initWOW = function () {
       try {
-        if (window.__homparkWowInit) return;
-        if (typeof window.WOW !== 'function') return;
+        if (window.__homparkWowInit) return true;
+        if (typeof window.WOW !== 'function') return false;
+        
         if (window.wow && typeof window.wow.init === 'function') {
           window.wow.init();
           window.__homparkWowInit = true;
-          return;
+          return true;
         }
+        
         window.wow = new window.WOW({
           boxClass: 'wow',
           animateClass: 'animated',
-          offset: 100,
+          offset: 0,
           mobile: true,
-          live: true
+          live: true,
+          scrollContainer: null,
+          callback: function(box) {
+            console.log('WOW animated:', box);
+          }
         });
         window.wow.init();
         window.__homparkWowInit = true;
-      } catch (e) {}
+        console.log('WOW.js initialized successfully');
+        return true;
+      } catch (e) {
+        console.error('WOW init error:', e);
+        return false;
+      }
+    };
+    
+    var retryWOW = function() {
+      var attempts = 0;
+      var maxAttempts = 20;
+      var interval = setInterval(function() {
+        attempts++;
+        if (initWOW() || attempts >= maxAttempts) {
+          clearInterval(interval);
+          if (attempts >= maxAttempts) {
+            console.warn('WOW.js failed to initialize after ' + maxAttempts + ' attempts');
+          }
+        }
+      }, 100);
     };
 
     var initOdometer = function () {
@@ -174,12 +228,20 @@
 
     var initAll = function () {
       initDataBackground();
-      initWOW();
+      if (!initWOW()) {
+        retryWOW();
+      }
       initOdometer();
     };
 
-    initAll();
-    setTimeout(initAll, 600);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAll, { once: true });
+    } else {
+      initAll();
+    }
+    
+    setTimeout(initAll, 300);
+    setTimeout(initAll, 800);
     window.addEventListener('load', initAll, { once: true });
   })();
 </script>
